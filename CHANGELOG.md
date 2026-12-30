@@ -13,6 +13,9 @@
 
 ## [Unreleased]
 
+### Added
+- `parsenvy.range` for parsing two comma-separated integers into a range (#65).
+
 
 ## [3.0.3] - 2025-01-26
 

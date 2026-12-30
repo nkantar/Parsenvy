@@ -63,6 +63,9 @@ Examples
     >>> parsenvy.set('ALLOWED_CATEGORIES')  # ALLOWED_CATEGORIES=python,vim,git
     {'python', 'vim', 'git'}
 
+    >>> parsenvy.range('PAGE_RANGE')  # PAGE_RANGE=13,42
+    range(13, 42)
+
     >>> parsenvy.str('DB_PREFIX')  # DB_PREFIX=dj_
     'dj_'
 
