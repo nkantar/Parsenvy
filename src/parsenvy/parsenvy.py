@@ -169,6 +169,37 @@ def set(
     return builtins.set(value.split(","))
 
 
+def range(
+    env_var: builtins.str,
+    default: Optional[builtins.range] = None,
+) -> Optional[builtins.range]:
+    """
+    Parse two comma-separated integers into a range.
+
+    Args:
+        env_var (str): Name of the environment variable.
+        default (range, optional): Fallback for an unset or empty variable.
+
+    Returns:
+        range (optional): A range from the first integer up to, but excluding,
+        the second.
+
+    Raises:
+        TypeError: If a nonempty value does not contain exactly two integers.
+    """
+    value = getenv(env_var)
+    if not value:
+        return default
+
+    try:
+        start, stop = value.split(",")
+        return builtins.range(builtins.int(start), builtins.int(stop))
+    except ValueError as exc:
+        raise TypeError(
+            f"Expected two comma-separated integers for {env_var}."
+        ) from exc
+
+
 def str(
     env_var: builtins.str,
     default: Optional[builtins.str] = None,

@@ -18,6 +18,7 @@ Home
    list
    tuple
    set
+   range
    str
 
    contributing
